@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Trolling Detection Platform</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #090d16; color: #f8fafc; margin: 0; padding: 2rem 2rem 1rem; min-height: 100vh; display: flex; flex-direction: column; }
+    .container { max-width: 1080px; margin: 0 auto; width: 100%; flex: 1; }
+    .project-banner { background: linear-gradient(135deg, #172033 0%, #0d1322 100%); border: 1px solid #293548; border-left: 4px solid #f43f5e; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .project-banner .tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #fb7185; font-weight: 700; }
+    .project-banner h1 { margin: 0.25rem 0 0; font-size: 1.7rem; color: #f8fafc; }
+    .stats { display: flex; gap: 0.85rem; }
+    .stat-box { background: #131b2e; border: 1px solid #293548; padding: 0.7rem 1.15rem; border-radius: 8px; }
+    .stat-box span { display: block; font-size: 0.72rem; color: #94a3b8; }
+    .stat-box strong { font-size: 1.3rem; color: #38bdf8; }
+    .stat-box strong.danger { color: #fb7185; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 0.9rem; margin: 1.25rem 0; }
+    .card { background: #131b2e; border: 1px solid #293548; border-radius: 10px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600; }
+    .badge.ok { background: #065f46; color: #6ee7b7; }
+    .badge.warn { background: #78350f; color: #fcd34d; }
+    .badge.danger { background: #881337; color: #fda4af; }
+    .btn { display: inline-block; margin-top: 0.7rem; padding: 0.48rem 0.85rem; border-radius: 6px; border: none; cursor: pointer; font-weight: 600; text-decoration: none; text-align: center; font-size: 0.82rem; }
+    .btn-primary { background: #2563eb; color: white; }
+    .btn-scan { background: #e11d48; color: white; }
+    .btn-danger { background: #475569; color: white; }
+    .panel { background: #131b2e; border: 1px solid #293548; border-radius: 10px; padding: 1.4rem; margin-top: 1.4rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    textarea, input { width: 100%; box-sizing: border-box; background: #090d16; border: 1px solid #293548; color: #f8fafc; border-radius: 6px; padding: 0.7rem; margin-top: 0.5rem; }
+    pre { background: #04070d; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.82rem; max-height: 260px; border: 1px solid #1e293b; }
+    footer.team-footer { max-width: 1080px; margin: 2.5rem auto 0; width: 100%; padding-top: 1rem; border-top: 1px solid #1e293b; text-align: center; font-size: 0.75rem; color: #94a3b8; letter-spacing: 0.02em; }
+    footer.team-footer strong { color: #cbd5e1; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="project-banner">
+      <div>
+        <div class="tag">AI Moderation &amp; Multi-Platform Social Shield</div>
+        <h1>Cyber Trolling Detection Platform</h1>
+      </div>
+      <div class="stats">
+        <div class="stat-box"><span>Connected Networks</span><strong id="statConnected">0</strong></div>
+        <div class="stat-box"><span>Total Scans</span><strong id="statScans">0</strong></div>
+        <div class="stat-box"><span>Trolling Flagged</span><strong id="statFlagged" class="danger">0</strong></div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:0.5rem;">1. Connect Social Media Platforms (OAuth 2.0)</h3>
+    <div id="platforms" class="grid"></div>
+
+    <div class="panel">
+      <h3 style="margin-top:0;">2. Live Cyber Trolling &amp; Toxicity Analyzer</h3>
+      <p style="color:#94a3b8; font-size:0.86rem; margin-top:0;">Paste any social media comment, mention, or message below to classify cyberbullying, harassment, threats, or troll bait in real time.</p>
+      <div class="row">
+        <input id="sampleAuthor" type="text" placeholder="Author Handle (e.g. @troll_user99)" />
+        <input id="samplePlatform" type="text" placeholder="Source Platform (e.g. X, Instagram, YouTube)" />
+      </div>
+      <textarea id="sampleText" rows="3" placeholder="Enter comment or post text to scan for cyber trolling..."></textarea>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <button class="btn btn-scan" onclick="analyzeSample()">Analyze Text for Trolling</button>
+        <button class="btn btn-danger" onclick="fillTrollExample()">Load Sample Troll Comment</button>
+      </div>
+      <pre id="analysisOutput" style="margin-top: 1rem;">Ready to scan.</pre>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-top:0;">3. Recent Moderation &amp; Detection Logs</h3>
+      <div id="logsList" style="font-size:0.86rem; color:#cbd5e1;">No scans recorded yet.</div>
+    </div>
+  </div>
+
+  <footer class="team-footer">
+    <strong>Team Members:</strong> Shashank (1WN24CS262) &bull; Shreyas (1WN24CS273) &bull; Shreyas Ramesh Sugur (1WN24CS274) &bull; Shrikant Prashant Hiremath (1WN24CS275)
+  </footer>
+
+  <script>
+    function fillTrollExample() {
+      document.getElementById('sampleAuthor').value = '@toxic_user42';
+      document.getElementById('samplePlatform').value = 'X (Twitter)';
+      document.getElementById('sampleText').value = 'You are a pathetic loser and a complete fraud, nobody likes you! Shut up!!';
+    }
+
+    async function loadState() {
+      const [platRes, accRes, logRes] = await Promise.all([
+        fetch('/api/platforms').then(r => r.json()),
+        fetch('/api/social/accounts').then(r => r.json()),
+        fetch('/api/trolling/logs').then(r => r.json()),
+      ]);
+
+      const connectedMap = Object.fromEntries(accRes.accounts.map(a => [a.platform, a]));
+      document.getElementById('statConnected').textContent = accRes.count;
+      document.getElementById('statScans').textContent = logRes.totalScans;
+      document.getElementById('statFlagged').textContent = logRes.flaggedCount;
+
+      const grid = document.getElementById('platforms');
+      grid.innerHTML = '';
+
+      platRes.platforms.forEach(p => {
+        const conn = connectedMap[p.id];
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>${p.name}</strong>
+              <span class="badge ${conn ? 'ok' : 'warn'}">${conn ? 'Connected' : (p.configured ? 'Ready' : 'Keys Needed')}</span>
+            </div>
+            <p style="font-size:0.8rem; color:#94a3b8; margin:0.5rem 0;">
+              ${conn ? `Linked: ${conn.profile?.name || 'Active'}` : (p.supportsFeedScan ? 'Supports live comment scan' : 'OAuth profile link')}
+            </p>
+          </div>
+          <div style="display:flex; gap:0.45rem;">
+            ${conn
+              ? `${p.supportsFeedScan ? `<button class="btn btn-scan" onclick="scanFeed('${p.id}')">Scan Feed</button>` : ''}
+                 <button class="btn btn-danger" onclick="disconnect('${p.id}')">Disconnect</button>`
+              : `<a class="btn btn-primary" style="width:100%;" href="${p.connectUrl}">Connect</a>`
+            }
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      const logsList = document.getElementById('logsList');
+      logsList.innerHTML = logRes.logs.length
+        ? logRes.logs.slice(0, 10).map(l => `
+            <div style="padding:0.6rem 0; border-bottom:1px solid #1e293b; display:flex; justify-content:space-between; gap:1rem; align-items:center;">
+              <div>
+                <span class="badge ${l.isTrolling ? 'danger' : 'ok'}">${l.label} (${l.riskScore}/100)</span>
+                <strong style="margin-left:0.4rem;">[${l.source}] ${l.author}:</strong>
+                <span style="color:#cbd5e1;">"${l.text}"</span>
+              </div>
+              <span style="font-size:0.75rem; color:#64748b; white-space:nowrap;">${new Date(l.timestamp).toLocaleTimeString()}</span>
+            </div>
+          `).join('')
+        : 'No scans recorded yet.';
+    }
+
+    async function analyzeSample() {
+      const text = document.getElementById('sampleText').value;
+      const author = document.getElementById('sampleAuthor').value || '@anonymous';
+      const platform = document.getElementById('samplePlatform').value || 'manual';
+      const out = document.getElementById('analysisOutput');
+      out.textContent = 'Scanning text...';
+
+      const res = await fetch('/api/trolling/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, author, platform })
+      }).then(r => r.json());
+
+      out.textContent = JSON.stringify(res, null, 2);
+      loadState();
+    }
+
+    async function scanFeed(platform) {
+      const out = document.getElementById('analysisOutput');
+      out.textContent = `Fetching and scanning ${platform} comments/mentions...`;
+      const res = await fetch(`/api/trolling/scan/${platform}`, { method: 'POST' }).then(r => r.json());
+      out.textContent = JSON.stringify(res, null, 2);
+      loadState();
+    }
+
+    async function disconnect(platform) {
+      await fetch(`/api/auth/${platform}/disconnect`, { method: 'DELETE' });
+      loadState();
+    }
+
+    loadState();
+  </script>
+</body>
+</html>
